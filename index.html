@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BCM AI Tools Survey 2026 — Dashboard v3</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1a;--s1:#0d1626;--s2:#111f33;--s3:#162640;--bd:#1a2e48;--bd2:#213555;--cy:#00d4ff;--gr:#10b981;--pu:#8b5cf6;--am:#f59e0b;--rd:#ef4444;--bl:#3b82f6;--pk:#ec4899;--gd:#fbbf24;--tx:#e2e8f0;--tx2:#94a3b8;--tx3:#64748b;--fn:'IBM Plex Sans Thai',sans-serif;--mo:'JetBrains Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{font-family:var(--fn);background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6}
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#050b14 0%,#0b1628 45%,#080f1e 100%);border-bottom:1px solid var(--bd);padding:32px 48px 24px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-60px;right:-60px;width:350px;height:350px;background:radial-gradient(circle,rgba(0,212,255,.07) 0%,transparent 65%);border-radius:50%}
+.hdr-inner{position:relative;z-index:1}
+.hdr-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);border-radius:6px;padding:4px 14px;font-family:var(--mo);font-size:11px;color:var(--cy);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.hdr-badge::before{content:'●';font-size:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:28px;font-weight:700;color:var(--tx);letter-spacing:-.02em;margin-bottom:4px}h1 span{color:var(--cy)}
+.hdr-sub{color:var(--tx2);font-size:13px;margin-bottom:22px}
+.kpi-row{display:flex;gap:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.kpi{flex:1;padding:14px 18px;border-right:1px solid var(--bd);background:rgba(255,255,255,.015)}
+.kpi:last-child{border-right:none}
+.kpi-n{font-family:var(--mo);font-size:24px;font-weight:700;color:var(--cy);line-height:1;display:block}
+.kpi-l{font-size:11px;color:var(--tx3);margin-top:3px}
+/* NAV */
+.nav{background:var(--s1);border-bottom:1px solid var(--bd);padding:0 48px;display:flex;overflow-x:auto;position:sticky;top:0;z-index:200}
+.nb{background:none;border:none;color:var(--tx3);font-family:var(--fn);font-size:13px;font-weight:500;padding:14px 16px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.nb:hover{color:var(--tx);border-bottom-color:var(--bd)}
+.nb.act{color:var(--cy);border-bottom-color:var(--cy)}
+/* MAIN */
+.main{padding:32px 48px;max-width:1800px}
+.sec{display:none;animation:fi .3s ease}.sec.act{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.st{font-size:18px;font-weight:700;color:var(--tx);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.st::before{content:'';width:4px;height:18px;background:var(--cy);border-radius:2px;display:block;flex-shrink:0}
+/* GRID */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:18px}
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:18px 20px}
+.ct{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+/* STAT */
+.sc{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px 20px;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;right:0;width:3px;height:100%;background:var(--ac,var(--cy));border-radius:0 10px 10px 0}
+.sc.gr{--ac:var(--gr)}.sc.am{--ac:var(--am)}.sc.pu{--ac:var(--pu)}.sc.rd{--ac:var(--rd)}.sc.gd{--ac:var(--gd)}.sc.bl{--ac:var(--bl)}
+.sc-n{font-family:var(--mo);font-size:32px;font-weight:700;color:var(--ac,var(--cy));line-height:1;display:block}
+.sc-l{font-size:13px;color:var(--tx2);margin-top:3px}.sc-s{font-family:var(--mo);font-size:11px;color:var(--tx3);margin-top:2px}
+/* TABLE */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{background:var(--s2);color:var(--tx3);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--bd)}
+tbody tr{border-bottom:1px solid var(--bd);transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(0,212,255,.025)}
+tbody td{padding:11px 12px;color:var(--tx);vertical-align:middle}
+.nc{font-family:var(--mo);text-align:center;font-size:12px}
+.trgd{background:rgba(251,191,36,.05)!important;border-left:2px solid var(--gd)!important}
+.trcy{background:rgba(0,212,255,.04)!important}
+.trrd{background:rgba(239,68,68,.04)!important}
+/* BADGE */
+.b{display:inline-flex;align-items:center;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--mo);white-space:nowrap}
+.bcy{background:rgba(0,212,255,.12);color:var(--cy)}
+.bgr{background:rgba(16,185,129,.12);color:var(--gr)}
+.bam{background:rgba(245,158,11,.12);color:var(--am)}
+.brd{background:rgba(239,68,68,.12);color:var(--rd)}
+.bpu{background:rgba(139,92,246,.12);color:var(--pu)}
+.bgd{background:rgba(251,191,36,.12);color:var(--gd)}
+.bbl{background:rgba(59,130,246,.12);color:var(--bl)}
+/* BAR */
+.br{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.br-lb{font-size:11px;color:var(--tx2);width:160px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br-lb.w{width:220px}
+.br-tr{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.br-fi{height:100%;border-radius:3px;transition:width .8s}
+.br-vl{font-family:var(--mo);font-size:11px;color:var(--tx3);width:38px;text-align:right;flex-shrink:0}
+/* PASSWORD OVERLAY */
+.pw-overlay{position:fixed;inset:0;background:rgba(7,13,26,.97);display:flex;align-items:center;justify-content:center;z-index:500;backdrop-filter:blur(8px)}
+.pw-box{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:40px;width:360px;text-align:center}
+.pw-title{font-size:18px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.pw-sub{font-size:13px;color:var(--tx3);margin-bottom:24px}
+.pw-logo{font-size:36px;margin-bottom:16px}
+.pw-input{width:100%;background:var(--s2);border:1px solid var(--bd2);border-radius:8px;padding:12px 16px;font-family:var(--mo);font-size:14px;color:var(--tx);outline:none;text-align:center;letter-spacing:.15em;margin-bottom:12px}
+.pw-input:focus{border-color:var(--cy)}
+.pw-btn{width:100%;background:var(--cy);color:#000;border:none;border-radius:8px;padding:12px;font-family:var(--fn);font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.pw-btn:hover{opacity:.85}
+.pw-err{color:var(--rd);font-size:12px;margin-top:8px;min-height:18px}
+/* FILTER ROW */
+.frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;padding:14px 16px;background:var(--s2);border:1px solid var(--bd);border-radius:8px}
+.frow label{font-size:12px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.frow select,.frow input{background:var(--s1);border:1px solid var(--bd2);border-radius:6px;padding:7px 12px;font-family:var(--fn);font-size:13px;color:var(--tx);outline:none;cursor:pointer}
+.frow select:focus,.frow input:focus{border-color:var(--cy)}
+.sort-btn{background:var(--s1);border:1px solid var(--bd2);border-radius:6px;padding:7px 12px;font-size:12px;color:var(--tx2);cursor:pointer;transition:all .2s}
+.sort-btn:hover,.sort-btn.on{background:rgba(0,212,255,.1);border-color:var(--cy);color:var(--cy)}
+/* TIER CARD */
+.tier-wrap{border-radius:10px;padding:16px;margin-bottom:14px}
+.t1{background:linear-gradient(135deg,rgba(251,191,36,.07),rgba(251,191,36,.02));border:1px solid rgba(251,191,36,.22)}
+.t2{background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(0,212,255,.01));border:1px solid rgba(0,212,255,.18)}
+.t3{background:linear-gradient(135deg,rgba(139,92,246,.06),rgba(139,92,246,.01));border:1px solid rgba(139,92,246,.18)}
+.t4{background:linear-gradient(135deg,rgba(239,68,68,.06),rgba(239,68,68,.01));border:1px solid rgba(239,68,68,.18)}
+.tier-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+/* SCORE MINI */
+.smb{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.smb-n{font-size:10px;color:var(--tx3);width:55px;flex-shrink:0}
+.smb-t{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.smb-f{height:100%;border-radius:2px}
+.smb-v{font-family:var(--mo);font-size:10px;color:var(--tx2);width:28px;text-align:right}
+/* MGR TABLE CHIP */
+.uid-chip{font-family:var(--mo);font-size:10px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.18);border-radius:4px;padding:2px 6px;color:var(--cy)}
+.na-chip{font-size:11px;color:var(--am);font-style:italic}
+/* SUB TAG */
+.sub-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 6px;border-radius:3px;font-family:var(--mo);margin:1px}
+/* HOD eff color */
+.eff-hi{color:var(--gr);font-weight:700}
+.eff-md{color:var(--cy);font-weight:700}
+.eff-lo{color:var(--am);font-weight:700}
+.eff-vl{color:var(--rd);font-weight:700}
+hr.dv{border:none;border-top:1px solid var(--bd);margin:18px 0}
+/* RESPONSIVE */
+@media(max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.main,.hdr,.nav{padding-left:16px;padding-right:16px}.g4,.g3,.g2,.g12{grid-template-columns:1fr}.kpi-row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+<div class="hdr-inner">
+  <div class="hdr-badge">Bangkok Hospital Chiang Mai · IT Manager Report 2026 v3</div>
+  <h1>Generative <span>AI Tools</span> Survey 2026</h1>
+  <div class="hdr-sub">สรุปผลการวิเคราะห์แบบสำรวจการใช้งาน AI Tools · ครั้งที่ 1 · Action Plan Roadmap 2026–2027</div>
+  <div class="kpi-row">
+    <div class="kpi"><span class="kpi-n">732</span><div class="kpi-l">ผู้ตอบแบบสำรวจ (73.2%)</div></div>
+    <div class="kpi"><span class="kpi-n" style="color:var(--gr)">91.8%</span><div class="kpi-l">ใช้ AI แล้ว</div></div>
+    <div class="kpi"><span class="kpi-n" style="color:var(--am)">85.1%</span><div class="kpi-l">ประหยัดเวลา ≥20%</div></div>
+    <div class="kpi"><span class="kpi-n" style="color:var(--gd)">4.1/5</span><div class="kpi-l">คะแนนประโยชน์รวม</div></div>
+    <div class="kpi"><span class="kpi-n" style="color:var(--pu)">635</span><div class="kpi-l">ต้องการ Gemini+NB (86.8%)</div></div>
+    <div class="kpi"><span class="kpi-n">19</span><div class="kpi-l">Division ที่สำรวจ</div></div>
+  </div>
+</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb act" onclick="show('overview',this)">📊 Executive Summary</button>
+  <button class="nb" onclick="show('tier',this)">🏆 Tier Analysis</button>
+  <button class="nb" onclick="show('subscription',this)">🔑 Subscription 2026</button>
+  <button class="nb" onclick="show('account',this)">👤 Account & ตำแหน่ง</button>
+  <button class="nb" onclick="show('roadmap',this)">🗺 Roadmap & Budget</button>
+  <button class="nb" onclick="show('mgr',this)">🔒 Manager & PCU Director</button>
+  <button class="nb" onclick="show('hod',this)">🔒 HOD Efficiency</button>
+  <button class="nb" onclick="show('insights',this)">💡 Key Insights</button>
+</nav>
+
+<div class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<div id="overview" class="sec act">
+  <div class="st">Executive Summary — ภาพรวมผลการสำรวจ</div>
+  <div class="g4">
+    <div class="sc"><span class="sc-n">91.8%</span><div class="sc-l">ใช้ AI Tools แล้ว</div><div class="sc-s">ประจำ 29.6% · บางครั้ง 62.1%</div></div>
+    <div class="sc gr"><span class="sc-n" style="color:var(--gr)">85.1%</span><div class="sc-l">ประหยัดเวลา ≥20%</div><div class="sc-s">ลด>50%: 30.2% · ลด 20-50%: 54.9%</div></div>
+    <div class="sc gd"><span class="sc-n" style="color:var(--gd)">4.1/5</span><div class="sc-l">คะแนนโดยรวม</div><div class="sc-s">Manager & Up สูงสุด = 4.8/5</div></div>
+    <div class="sc am"><span class="sc-n" style="color:var(--am)">8.2%</span><div class="sc-l">ไม่เคยใช้ AI</div><div class="sc-s">ต้องเร่ง Workshop</div></div>
+  </div>
+  <div class="g3">
+    <div class="card"><div class="ct">การใช้งาน AI ในปัจจุบัน</div>
+      <div class="br"><div class="br-lb">ใช้เป็นประจำ</div><div class="br-tr"><div class="br-fi" style="width:29.6%;background:var(--cy)"></div></div><div class="br-vl" style="color:var(--cy)">29.6%</div></div>
+      <div class="br"><div class="br-lb">ใช้บางครั้ง</div><div class="br-tr"><div class="br-fi" style="width:62.1%;background:var(--gr)"></div></div><div class="br-vl" style="color:var(--gr)">62.1%</div></div>
+      <div class="br"><div class="br-lb">ไม่เคยใช้</div><div class="br-tr"><div class="br-fi" style="width:8.2%;background:var(--rd)"></div></div><div class="br-vl" style="color:var(--rd)">8.2%</div></div>
+      <div style="text-align:center;margin-top:12px;padding:10px;background:var(--s2);border-radius:7px"><div style="font-family:var(--mo);font-size:30px;font-weight:700;color:var(--cy)">91.8%</div><div style="font-size:11px;color:var(--tx3)">Active AI Users</div></div>
+    </div>
+    <div class="card"><div class="ct">การประหยัดเวลา</div>
+      <div class="br"><div class="br-lb">ลดลง >50%</div><div class="br-tr"><div class="br-fi" style="width:30.2%;background:var(--gr)"></div></div><div class="br-vl" style="color:var(--gr)">30.2%</div></div>
+      <div class="br"><div class="br-lb">ลดลง 20–50%</div><div class="br-tr"><div class="br-fi" style="width:54.9%;background:var(--cy)"></div></div><div class="br-vl" style="color:var(--cy)">54.9%</div></div>
+      <div class="br"><div class="br-lb">ลดลง &lt;20%</div><div class="br-tr"><div class="br-fi" style="width:14.9%;background:var(--am)"></div></div><div class="br-vl" style="color:var(--am)">14.9%</div></div>
+      <div style="text-align:center;margin-top:12px;padding:10px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:7px"><div style="font-family:var(--mo);font-size:30px;font-weight:700;color:var(--gr)">85.1%</div><div style="font-size:11px;color:var(--tx3)">ประหยัดเวลา ≥20%</div></div>
+    </div>
+    <div class="card"><div class="ct">Subscription อันดับ 1–3</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.2);border-radius:7px;margin-bottom:8px">
+        <div style="background:#4285f4;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;flex-shrink:0">1</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:13px">Gemini + NotebookLM</div></div>
+        <div style="text-align:right"><div style="font-family:var(--mo);font-size:18px;font-weight:700;color:#4285f4">635</div><div style="font-size:10px;color:var(--tx3)">86.8%</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.2);border-radius:7px;margin-bottom:8px">
+        <div style="background:#d97706;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;flex-shrink:0">2</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:13px">Claude</div></div>
+        <div style="text-align:right"><div style="font-family:var(--mo);font-size:18px;font-weight:700;color:#d97706">162</div><div style="font-size:10px;color:var(--tx3)">22.1%</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);border-radius:7px">
+        <div style="background:#8b5cf6;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;flex-shrink:0">3</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:13px">Gamma</div></div>
+        <div style="text-align:right"><div style="font-family:var(--mo);font-size:18px;font-weight:700;color:#8b5cf6">146</div><div style="font-size:10px;color:var(--tx3)">19.9%</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TIER ANALYSIS ===== -->
+<div id="tier" class="sec">
+  <div class="st">Tier Analysis — จัดกลุ่มประสิทธิภาพครบทุกแผนก (Eff = ผลรวม 5 คะแนน, Max 25)</div>
+  <div class="frow">
+    <label>Filter Division:</label>
+    <select id="tier-div-filter" onchange="renderTier()">
+      <option value="">— ทั้งหมด —</option>
+    </select>
+    <label style="margin-left:8px">เรียงลำดับ:</label>
+    <button class="sort-btn on" id="tier-sort-desc" onclick="setTierSort('desc')">มากไปน้อย ↓</button>
+    <button class="sort-btn" id="tier-sort-asc" onclick="setTierSort('asc')">น้อยไปมาก ↑</button>
+    <span id="tier-count" style="margin-left:auto;font-size:12px;color:var(--tx3)"></span>
+  </div>
+  <div class="card"><div class="tw"><table>
+    <thead><tr>
+      <th>อันดับ</th><th>แผนก</th><th>Division</th><th style="text-align:center">N</th>
+      <th style="text-align:center">Eff Score</th><th>Tier</th>
+      <th style="text-align:center">คุณภาพ</th><th style="text-align:center">ความสะดวก</th><th style="text-align:center">ความมั่นใจ</th><th style="text-align:center">นวัตกรรม</th><th style="text-align:center">โดยรวม</th>
+      <th style="text-align:center">ใช้ประจำ</th><th style="text-align:center">ลดเวลา>50%</th>
+    </tr></thead>
+    <tbody id="tier-tbody"></tbody>
+  </table></div></div>
+</div>
+
+<!-- ===== SUBSCRIPTION ===== -->
+<div id="subscription" class="sec">
+  <div class="st">Subscription AI Tools ปี 2026 — แยก 2 กลุ่ม User</div>
+
+  <!-- GROUP 1: 19 Division Users -->
+  <div style="background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.2);border-radius:10px;padding:16px 20px;margin-bottom:18px">
+    <div style="font-size:15px;font-weight:700;color:var(--cy);margin-bottom:4px">กลุ่มที่ 1 — 19 Division Users (ChatGPT Subscription: 19 Users)</div>
+    <div style="font-size:12px;color:var(--tx3);margin-bottom:16px">แสดง Top 3 AI Tools ที่แต่ละ Division ต้องการ พร้อมจำนวนและร้อยละ</div>
+    <div class="tw"><table>
+      <thead><tr>
+        <th>#</th><th>Division / แผนก</th><th style="text-align:center">N</th>
+        <th style="text-align:center">🥇 อันดับ 1</th><th style="text-align:center">จำนวน (%)</th>
+        <th style="text-align:center">🥈 อันดับ 2</th><th style="text-align:center">จำนวน (%)</th>
+        <th style="text-align:center">🥉 อันดับ 3</th><th style="text-align:center">จำนวน (%)</th>
+        <th style="text-align:center">AI ที่แนะนำให้ใช้ 1 Tool</th>
+      </tr></thead>
+      <tbody id="sub-g1-tbody"></tbody>
+    </table></div>
+  </div>
+
+  <!-- GROUP 2: Manager & PCU Director -->
+  <div style="background:rgba(251,191,36,.04);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:16px 20px">
+    <div style="font-size:15px;font-weight:700;color:var(--gd);margin-bottom:4px">กลุ่มที่ 2 — ผู้บริหาร (Manager & PCU Director · 43 Executive Users)</div>
+    <div style="font-size:12px;color:var(--tx3);margin-bottom:14px">ChatGPT Team Plan พร้อม Gemini One สำหรับการทำงานระดับบริหาร</div>
+    <div class="g3" style="margin-bottom:12px">
+      <div style="background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.18);border-radius:8px;padding:14px;text-align:center">
+        <div style="font-size:12px;color:var(--tx3)">🥇 ChatGPT Team</div>
+        <div style="font-family:var(--mo);font-size:24px;font-weight:700;color:var(--cy)">43 Users</div>
+        <div style="font-size:11px;color:var(--tx3)">473,478 THB · AI เฉพาะองค์กร ปลอดภัย</div>
+      </div>
+      <div style="background:rgba(66,133,244,.06);border:1px solid rgba(66,133,244,.18);border-radius:8px;padding:14px;text-align:center">
+        <div style="font-size:12px;color:var(--tx3)">🥈 Gemini One</div>
+        <div style="font-family:var(--mo);font-size:24px;font-weight:700;color:#4285f4">43 Users</div>
+        <div style="font-size:11px;color:var(--tx3)">Document Analysis + Knowledge Mgmt</div>
+      </div>
+      <div style="background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.18);border-radius:8px;padding:14px;text-align:center">
+        <div style="font-size:12px;color:var(--tx3)">🥉 Gamma</div>
+        <div style="font-family:var(--mo);font-size:24px;font-weight:700;color:var(--pu)">Shared</div>
+        <div style="font-size:11px;color:var(--tx3)">Presentation · ใช้ร่วมระดับผู้บริหาร</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ACCOUNT & POSITION ===== -->
+<div id="account" class="sec">
+  <div class="st">ประสิทธิภาพแยกตาม Account Type และระดับตำแหน่ง</div>
+  <div class="g3">
+    <div class="sc gr" style="padding:20px">
+      <div style="font-size:11px;color:var(--tx3);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">ChatGPT Team (รพ.) · N=114</div>
+      <span class="sc-n" style="color:var(--gr);font-size:38px">9.67</span>
+      <div style="font-size:12px;color:var(--gr);font-weight:600;margin-top:3px">Eff Index สูงสุด (+14% vs Personal)</div>
+      <hr class="dv" style="margin:12px 0">
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:12px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">คุณภาพงาน</span><span style="font-family:var(--mo)">4.21</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ความมั่นใจ</span><span style="font-family:var(--mo)">3.99</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ความสะดวก</span><span style="font-family:var(--mo)">4.24</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ลดเวลา >50%</span><span style="font-family:var(--mo);color:var(--gr);font-weight:700">41.2%</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ลดเวลา ≥20%</span><span style="font-family:var(--mo);color:var(--gr);font-weight:700">88.6%</span></div>
+      </div>
+    </div>
+    <div class="sc bl" style="padding:20px">
+      <div style="font-size:11px;color:var(--tx3);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Personal Account · N=541</div>
+      <span class="sc-n" style="color:var(--bl);font-size:38px">8.49</span>
+      <div style="font-size:12px;color:var(--bl);font-weight:600;margin-top:3px">Eff Index ระดับกลาง</div>
+      <hr class="dv" style="margin:12px 0">
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:12px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">คุณภาพงาน</span><span style="font-family:var(--mo)">4.13</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ความมั่นใจ</span><span style="font-family:var(--mo)">3.86</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ความสะดวก</span><span style="font-family:var(--mo)">4.17</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ลดเวลา >50%</span><span style="font-family:var(--mo);color:var(--bl);font-weight:700">29.4%</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ลดเวลา ≥20%</span><span style="font-family:var(--mo);color:var(--bl);font-weight:700">74.7%</span></div>
+      </div>
+    </div>
+    <div class="sc rd" style="padding:20px">
+      <div style="font-size:11px;color:var(--tx3);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">ไม่ใช้ ChatGPT · N=77</div>
+      <span class="sc-n" style="color:var(--rd);font-size:38px">5.93</span>
+      <div style="font-size:12px;color:var(--rd);font-weight:600;margin-top:3px">Eff Index ต่ำสุด (ห่าง 63%)</div>
+      <hr class="dv" style="margin:12px 0">
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:12px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">คุณภาพงาน</span><span style="font-family:var(--mo)">3.57</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ความมั่นใจ</span><span style="font-family:var(--mo)">3.32</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ความสะดวก</span><span style="font-family:var(--mo)">3.56</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ลดเวลา >50%</span><span style="font-family:var(--mo);color:var(--rd);font-weight:700">19.5%</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--tx3)">ลดเวลา ≥20%</span><span style="font-family:var(--mo);color:var(--rd);font-weight:700">45.5%</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="ct">ประสิทธิภาพแยกระดับตำแหน่ง (Eff Index จาก PDF จริง)</div>
+    <div class="tw"><table>
+      <thead><tr><th>ตำแหน่ง</th><th class="nc">N</th><th class="nc">Eff Index</th><th class="nc">คุณภาพ</th><th class="nc">ความมั่นใจ</th><th class="nc">ประโยชน์รวม</th><th class="nc">ลด>50%</th><th class="nc">ลด≥20%</th><th class="nc">ใช้ประจำ</th><th class="nc">ChatGPT Team%</th><th>ระดับ</th></tr></thead>
+      <tbody>
+        <tr class="trgd"><td><b>🏆 Manager & Assist Manager</b></td><td class="nc">14</td><td class="nc"><span style="font-family:var(--mo);font-size:16px;font-weight:700;color:var(--gd)">13.02</span></td><td class="nc">4.71</td><td class="nc">4.36</td><td class="nc">4.79</td><td class="nc"><span class="bgd b">57.1%</span></td><td class="nc"><span class="bgr b">92.9%</span></td><td class="nc"><span class="bgr b">100%</span></td><td class="nc"><span class="bcy b">57.1%</span></td><td><span class="bgd b">สูงสุด</span></td></tr>
+        <tr><td><b>HOD</b></td><td class="nc">49</td><td class="nc"><span style="font-family:var(--mo);font-size:16px;font-weight:700;color:var(--cy)">11.85</span></td><td class="nc">4.43</td><td class="nc">4.16</td><td class="nc">4.49</td><td class="nc"><span class="bcy b">42.9%</span></td><td class="nc"><span class="bgr b">89.8%</span></td><td class="nc"><span class="bcy b">87.8%</span></td><td class="nc"><span class="bcy b">36.7%</span></td><td><span class="bcy b">สูง</span></td></tr>
+        <tr><td>Back Office</td><td class="nc">132</td><td class="nc"><span style="font-family:var(--mo);font-size:16px;font-weight:700;color:var(--bl)">8.94</span></td><td class="nc">4.14</td><td class="nc">3.83</td><td class="nc">4.12</td><td class="nc"><span class="bbl b">34.8%</span></td><td class="nc">73.5%</td><td class="nc">43.2%</td><td class="nc">23.5%</td><td><span class="bbl b">ปานกลาง</span></td></tr>
+        <tr><td>Frontline Support</td><td class="nc">97</td><td class="nc"><span style="font-family:var(--mo);font-size:16px;font-weight:700;color:var(--pu)">8.12</span></td><td class="nc">4.06</td><td class="nc">3.80</td><td class="nc">4.01</td><td class="nc"><span class="bpu b">24.7%</span></td><td class="nc">72.2%</td><td class="nc">25.8%</td><td class="nc">7.2%</td><td><span class="bpu b">ปานกลาง</span></td></tr>
+        <tr style="background:rgba(239,68,68,.03)"><td>Frontline Clinical</td><td class="nc">440</td><td class="nc"><span style="font-family:var(--mo);font-size:16px;font-weight:700;color:var(--am)">7.78</span></td><td class="nc">4.01</td><td class="nc">3.77</td><td class="nc">4.01</td><td class="nc"><span class="bam b">27.7%</span></td><td class="nc">71.8%</td><td class="nc">17.7%</td><td class="nc">11.4%</td><td><span class="bam b">ควรพัฒนา</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ===== ROADMAP ===== -->
+<div id="roadmap" class="sec">
+  <div class="st">Action Plan Roadmap 2026–2027 & Budget</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Budget ChatGPT Subscription 2026</div>
+      <div style="background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.18);border-radius:8px;padding:16px;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:700;color:var(--gd);margin-bottom:10px">👔 AI for Executive — 43 Users</div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--tx2)">งบประมาณ</span><span style="font-family:var(--mo);font-size:20px;font-weight:700;color:var(--gd)">473,478 THB</span></div>
+      </div>
+      <div style="background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);border-radius:8px;padding:16px;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:700;color:var(--cy);margin-bottom:10px">🏢 AI for Department — 19 Users</div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--tx2)">งบประมาณ</span><span style="font-family:var(--mo);font-size:20px;font-weight:700;color:var(--cy)">188,100 THB</span></div>
+      </div>
+      <div style="background:var(--s2);border-radius:8px;padding:14px;text-align:center">
+        <div style="font-size:11px;color:var(--tx3)">งบประมาณ ChatGPT รวม 2026</div>
+        <div style="font-family:var(--mo);font-size:26px;font-weight:700;color:var(--gd);margin:4px 0">661,578 THB</div>
+        <div style="font-size:11px;color:var(--tx3)">62 Users (43 + 19)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">เป้าหมายองค์กร</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:12px;padding:10px;background:var(--s2);border-radius:7px;align-items:center"><span style="font-size:18px">⚡</span><div><div style="font-size:12px;font-weight:600">เพิ่มประสิทธิภาพการทำงาน</div><div style="font-size:11px;color:var(--tx3)">ลดเวลา + เพิ่มคุณภาพ Output</div></div></div>
+        <div style="display:flex;gap:12px;padding:10px;background:var(--s2);border-radius:7px;align-items:center"><span style="font-size:18px">🔒</span><div><div style="font-size:12px;font-weight:600">ปลอดภัย · เชื่อถือได้ · ครบวงจร</div><div style="font-size:11px;color:var(--tx3)">ข้อมูลองค์กรเป็นความลับ · PDPA</div></div></div>
+        <div style="display:flex;gap:12px;padding:10px;background:var(--s2);border-radius:7px;align-items:center"><span style="font-size:18px">🚀</span><div><div style="font-size:12px;font-weight:600">สร้างนวัตกรรมอย่างยั่งยืน</div><div style="font-size:11px;color:var(--tx3)">พร้อมอนาคต · เดินไปกับเทคโนโลยี</div></div></div>
+        <div style="display:flex;gap:12px;padding:10px;background:var(--s2);border-radius:7px;align-items:center"><span style="font-size:18px">💰</span><div><div style="font-size:12px;font-weight:600">ลดต้นทุนและสร้าง ROI</div><div style="font-size:11px;color:var(--tx3)">ChatGPT Team Eff สูงกว่า Personal 14%</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MANAGER & PCU DIRECTOR (Password Protected) ===== -->
+<div id="mgr" class="sec">
+  <div id="mgr-lock" class="pw-overlay">
+    <div class="pw-box">
+      <div class="pw-logo">🔒</div>
+      <div class="pw-title">Manager & PCU Director</div>
+      <div class="pw-sub">หน้านี้เป็นข้อมูลสำหรับผู้มีสิทธิ์เข้าถึงเท่านั้น<br>กรุณาใส่รหัสผ่านเพื่อดำเนินการต่อ</div>
+      <input class="pw-input" type="password" id="mgr-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPw('mgr')">
+      <button class="pw-btn" onclick="checkPw('mgr')">เข้าสู่ระบบ</button>
+      <div class="pw-err" id="mgr-err"></div>
+    </div>
+  </div>
+  <div id="mgr-content" style="display:none">
+    <div class="st">Manager & PCU Director — รายชื่อผู้รับ License ChatGPT Team</div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <span class="bgd b" style="padding:4px 10px;font-size:12px">BCM-DIR: 6 คน (Hospital Director Level)</span>
+      <span class="bcy b" style="padding:4px 10px;font-size:12px">BCM-MGT: 17 คน (Manager Level)</span>
+      <span class="bpu b" style="padding:4px 10px;font-size:12px">PCU Director & แพทย์บริหาร: 24 คน</span>
+    </div>
+    <!-- Section A: Management -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="ct">ส่วนที่ 1 — รายชื่อผู้บริหารโรงพยาบาล (BCM-DIR & BCM-MGT) · 23 คน</div>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>Pay Group</th><th>User ID</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>หน่วยงาน</th><th style="text-align:center">สถานะ License</th></tr></thead>
+        <tbody id="mgr-tbody-a"></tbody>
+      </table></div>
+    </div>
+    <!-- Section B: PCU Director -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="ct">ส่วนที่ 2 — รายชื่อแพทย์บริหาร แพทย์ช่วยบริหาร และ PCU Director · 24 คน</div>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th style="text-align:center">สถานะ</th></tr></thead>
+        <tbody id="mgr-tbody-b"></tbody>
+      </table></div>
+    </div>
+
+    <!-- Section C: Manager Efficiency -->
+    <hr class="dv">
+    <div class="st" style="margin-top:20px">Manager Efficiency — ประสิทธิภาพการใช้งาน AI ของผู้บริหาร Manager &amp; Assist Manager (N=14)</div>
+    <div class="g4" style="margin-bottom:18px">
+      <div class="sc"><span class="sc-n">14</span><div class="sc-l">ผู้บริหารที่ตอบแบบสำรวจ</div><div class="sc-s">Response Rate 100%</div></div>
+      <div class="sc gr"><span class="sc-n" style="color:var(--gr)">23.1</span><div class="sc-l">Avg Eff Score (Max 25)</div><div class="sc-s">สูงกว่า HOD avg (21.2)</div></div>
+      <div class="sc gd"><span class="sc-n" style="color:var(--gd)">100%</span><div class="sc-l">ใช้ AI เป็นประจำ</div><div class="sc-s">ทุกคนใช้งาน AI ในการทำงาน</div></div>
+      <div class="sc am"><span class="sc-n" style="color:var(--am)">64.3%</span><div class="sc-l">ลดเวลา &gt;50%</div><div class="sc-s">9 จาก 14 คน</div></div>
+    </div>
+    <div class="frow">
+      <label>เรียงตาม Eff:</label>
+      <button class="sort-btn on" id="mgr-sort-desc" onclick="setMGRSort('desc')">มากไปน้อย ↓</button>
+      <button class="sort-btn" id="mgr-sort-asc" onclick="setMGRSort('asc')">น้อยไปมาก ↑</button>
+      <span id="mgr-eff-count" style="margin-left:auto;font-size:12px;color:var(--tx3)"></span>
+    </div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr>
+        <th>อันดับ</th><th>ชื่อ Manager</th>
+        <th class="nc">Eff Score<br><span style="font-weight:400;font-size:9px">(Max 25)</span></th>
+        <th class="nc">คุณภาพ</th><th class="nc">ความสะดวก</th><th class="nc">ความมั่นใจ</th><th class="nc">นวัตกรรม</th><th class="nc">โดยรวม</th>
+        <th class="nc">ChatGPT<br>Freq</th><th class="nc">ใช้ประจำ</th><th class="nc">ลด&gt;50%</th>
+        <th>Subscription ที่ต้องการ</th>
+      </tr></thead>
+      <tbody id="mgr-eff-tbody"></tbody>
+    </table></div></div>
+  </div>
+</div>
+
+<!-- ===== HOD EFFICIENCY (Password Protected) ===== -->
+<div id="hod" class="sec">
+  <div id="hod-lock" class="pw-overlay">
+    <div class="pw-box">
+      <div class="pw-logo">🔒</div>
+      <div class="pw-title">HOD Efficiency Dashboard</div>
+      <div class="pw-sub">ข้อมูลประสิทธิภาพการใช้งาน AI ของ Head of Department<br>กรุณาใส่รหัสผ่านเพื่อเข้าถึง</div>
+      <input class="pw-input" type="password" id="hod-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPw('hod')">
+      <button class="pw-btn" onclick="checkPw('hod')">เข้าสู่ระบบ</button>
+      <div class="pw-err" id="hod-err"></div>
+    </div>
+  </div>
+  <div id="hod-content" style="display:none">
+    <div class="st">HOD Efficiency — ประสิทธิภาพการใช้งาน AI ของ Head of Department (N=49)</div>
+    <div class="frow">
+      <label>Division:</label>
+      <select id="hod-div" onchange="renderHOD()">
+        <option value="">— ทั้งหมด —</option>
+        <option>ไม่ระบุ</option>
+        <option>Accounting and Finance</option>
+        <option>CoE Cancer & CoE Neuroscience</option>
+        <option>CoE Heart & CoE Trauma</option>
+        <option>General Support Services</option>
+        <option>Hospital Director Office</option>
+        <option>Human Resources</option>
+        <option>IPUs Medicine</option>
+        <option>IPUs PED&OBGYN</option>
+        <option>IPUs Surgery & CoE Orthopedic</option>
+        <option>Marketing</option>
+        <option>Nurse Support Services</option>
+        <option>Pharmacy</option>
+        <option>Rehabilitation</option>
+        <option>TQCI</option>
+        <option>Utilization Management</option>
+      </select>
+      <label style="margin-left:8px">เรียงตาม Eff:</label>
+      <button class="sort-btn on" id="hod-sort-desc" onclick="setHODSort('desc')">มากไปน้อย ↓</button>
+      <button class="sort-btn" id="hod-sort-asc" onclick="setHODSort('asc')">น้อยไปมาก ↑</button>
+      <span id="hod-count" style="margin-left:auto;font-size:12px;color:var(--tx3)"></span>
+    </div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr>
+        <th>อันดับ</th><th>ชื่อ HOD</th><th>Division</th>
+        <th class="nc">Eff Score<br><span style="font-weight:400;font-size:9px">(Max 25)</span></th>
+        <th class="nc">คุณภาพ</th><th class="nc">ความสะดวก</th><th class="nc">ความมั่นใจ</th><th class="nc">นวัตกรรม</th><th class="nc">โดยรวม</th>
+        <th class="nc">ChatGPT<br>Freq</th><th class="nc">ใช้ประจำ</th><th class="nc">ลด>50%</th>
+        <th>Subscription ที่ต้องการ</th>
+      </tr></thead>
+      <tbody id="hod-tbody"></tbody>
+    </table></div></div>
+  </div>
+</div>
+
+<!-- ===== KEY INSIGHTS ===== -->
+<div id="insights" class="sec">
+  <div class="st">Key Insights & Strategic Recommendations</div>
+  <div class="g2">
+    <div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">📈</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">91.8% ใช้ AI แล้ว — แต่คุณภาพยังต่างกันมาก</div><div style="font-size:12px;color:var(--tx2)">Eff Index ต่างกัน 5.17–25.0 ขึ้นอยู่กับทักษะและ Account Type โอกาสยก Eff ทั้งองค์กรผ่าน Subscription + Training</div></div>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">🔑</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">ChatGPT Team รพ. → ROI ชัดที่สุด (+14%)</div><div style="font-size:12px;color:var(--tx2)">Eff 9.67 vs 8.49 · ลดเวลา >50% มากกว่า 12 pp · 88.6% ประหยัดเวลา ≥20% — Business Case ชัดเจน</div></div>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">🥇</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Tier 1 Best Practices — ขยายไปทุกแผนก</div><div style="font-size:12px;color:var(--tx2)">Bangkok Referral Center + Domestic Business Dev (Eff 25.0) คือ Best Practice ควรจัด Sharing Session → Tier 3–4</div></div>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">⚠️</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">GI & Liver, Pharmacy, Ward 5B — เร่งพัฒนา</div><div style="font-size:12px;color:var(--tx2)">Eff 15–17 ต่ำสุด · ต้องจัด Use-case Workshop เฉพาะกลุ่ม + กำหนด KPI ใช้ AI ภายใน Q3 2026</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">🎯</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Gemini+NotebookLM — Priority #1 ทั้งองค์กร (86.8%)</div><div style="font-size:12px;color:var(--tx2)">635 คน ต้องการ · Document Analysis, Knowledge Mgmt, Research Summary ควรขอ Proposal จาก Google ก่อน Q3 2026</div></div>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">🔒</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">ความเสี่ยง PDPA — ต้องออก Policy ด่วน</div><div style="font-size:12px;color:var(--tx2)">541 คน ใช้ Personal Account · ไม่มีการควบคุมข้อมูลผู้ป่วย ออก AI Usage Policy + Approved Tools List ก่อน Q2 2026</div></div>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">👥</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Frontline Clinical 440 คน — ROI ต่ำสุด</div><div style="font-size:12px;color:var(--tx2)">Eff 7.78 · ใช้ประจำ 17.7% · ChatGPT Team เพียง 11.4% ควรเน้น Shared Account + Prompt Template เฉพาะงานคลินิก</div></div>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px 18px;display:flex;gap:12px">
+        <span style="font-size:18px;flex-shrink:0;margin-top:2px">📚</span>
+        <div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Training 3 Track ตามกลุ่ม</div><div style="font-size:12px;color:var(--tx2)">(1) Executive: AI Strategy · (2) Back Office: AI for Productivity · (3) Frontline: AI for Clinical + Prompt Library ใน Intranet</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:18px;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:20px 24px;text-align:center">
+    <div style="font-size:10px;color:var(--tx3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em">BCM Vision Statement 2026</div>
+    <div style="font-size:18px;font-weight:700;color:var(--tx);line-height:1.4">"<span style="color:var(--cy)">AI</span> ไม่ได้มาแทนคน แต่จะมาเสริมศักยภาพของคน</div>
+    <div style="font-size:18px;font-weight:700;color:var(--tx);margin-bottom:4px">ให้ทำงานได้ดีขึ้น เร็วขึ้น และมีคุณค่ามากขึ้น"</div>
+    <div style="font-size:11px;color:var(--tx3)">— Bangkok Hospital Chiang Mai · Generative AI Strategy 2026</div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// ===== DATA =====
+const TIER_DATA=[{"dept":"Domestic Business Development","division":"Marketing","n":1,"eff":25.0,"scores":[5.0,5.0,5.0,5.0,5.0],"reg_pct":100.0,"red50_pct":100.0},{"dept":"Bangkok Referral Center","division":"Marketing","n":2,"eff":25.0,"scores":[5.0,5.0,5.0,5.0,5.0],"reg_pct":100.0,"red50_pct":50.0},{"dept":"Clinical Pharmacy","division":"Pharmacy","n":2,"eff":24.5,"scores":[5.0,5.0,5.0,5.0,4.5],"reg_pct":100.0,"red50_pct":50.0},{"dept":"Hospital Director Office","division":"Hospital Director Office","n":3,"eff":24.34,"scores":[4.67,5.0,5.0,4.67,5.0],"reg_pct":66.7,"red50_pct":33.3},{"dept":"Outreach Clinic","division":"IPUs Medicine","n":4,"eff":24.25,"scores":[5.0,5.0,5.0,4.5,4.75],"reg_pct":0.0,"red50_pct":0.0},{"dept":"Emergency","division":"CoE Heart & CoE Trauma","n":3,"eff":24.01,"scores":[5.0,5.0,4.67,4.67,4.67],"reg_pct":0.0,"red50_pct":100.0},{"dept":"International Marketing","division":"Marketing","n":2,"eff":24.0,"scores":[5.0,5.0,4.5,4.5,5.0],"reg_pct":100.0,"red50_pct":100.0},{"dept":"Human Resources Division","division":"Human Resources","n":5,"eff":23.2,"scores":[4.8,4.8,4.2,4.8,4.6],"reg_pct":80.0,"red50_pct":80.0},{"dept":"Medical Affair Office","division":"Medical Affair Office","n":2,"eff":23.0,"scores":[5.0,4.0,4.0,5.0,5.0],"reg_pct":100.0,"red50_pct":0.0},{"dept":"Fertility Clinic","division":"IPUs PED&OBGYN","n":1,"eff":23.0,"scores":[5.0,5.0,4.0,4.0,5.0],"reg_pct":0.0,"red50_pct":100.0},{"dept":"IV Team","division":"IPUs PED&OBGYN","n":4,"eff":22.75,"scores":[4.75,4.75,4.5,4.25,4.5],"reg_pct":25.0,"red50_pct":25.0},{"dept":"Collection","division":"Accounting and Finance","n":6,"eff":22.66,"scores":[4.67,4.83,4.33,4.33,4.5],"reg_pct":33.3,"red50_pct":66.7},{"dept":"Wellness Center","division":"IPUs Medicine","n":4,"eff":22.5,"scores":[4.5,4.5,4.5,4.5,4.5],"reg_pct":25.0,"red50_pct":75.0},{"dept":"Medicine Unit","division":"IPUs Medicine","n":13,"eff":22.0,"scores":[4.54,4.46,4.31,4.31,4.38],"reg_pct":46.2,"red50_pct":30.8},{"dept":"Admission","division":"Nurse Support Services","n":4,"eff":22.0,"scores":[4.5,4.25,4.25,4.5,4.5],"reg_pct":25.0,"red50_pct":0.0},{"dept":"Labour Room","division":"IPUs PED&OBGYN","n":2,"eff":22.0,"scores":[4.0,5.0,4.0,4.5,4.5],"reg_pct":0.0,"red50_pct":0.0},{"dept":"ESG & Innovation","division":"Hospital Director Office","n":1,"eff":22.0,"scores":[4.0,5.0,3.0,5.0,5.0],"reg_pct":100.0,"red50_pct":100.0},{"dept":"IPD Cashier","division":"Accounting and Finance","n":13,"eff":21.85,"scores":[4.23,4.31,4.31,4.54,4.46],"reg_pct":46.2,"red50_pct":53.8},{"dept":"Total Quality&Cost Improvement","division":"TQCI","n":6,"eff":21.83,"scores":[4.5,4.33,4.0,4.5,4.5],"reg_pct":66.7,"red50_pct":33.3},{"dept":"Beauty","division":"IPUs Medicine","n":8,"eff":21.76,"scores":[4.25,4.5,4.25,4.38,4.38],"reg_pct":0.0,"red50_pct":25.0},{"dept":"Neonatal Intensive Care Unit","division":"IPUs PED&OBGYN","n":4,"eff":21.75,"scores":[4.5,4.5,4.0,4.5,4.25],"reg_pct":25.0,"red50_pct":0.0},{"dept":"Accounting","division":"Accounting and Finance","n":7,"eff":21.72,"scores":[4.29,4.57,4.0,4.43,4.43],"reg_pct":42.9,"red50_pct":0.0},{"dept":"Nursing Professional Training","division":"Nurse Support Services","n":3,"eff":21.67,"scores":[4.67,4.67,3.67,4.33,4.33],"reg_pct":100.0,"red50_pct":33.3},{"dept":"Oncology","division":"CoE Cancer & CoE Neuroscience","n":5,"eff":21.4,"scores":[4.4,4.2,4.4,4.2,4.2],"reg_pct":20.0,"red50_pct":80.0},{"dept":"Cardiac Cath Lab","division":"CoE Heart & CoE Trauma","n":3,"eff":21.33,"scores":[4.33,4.33,3.67,4.33,4.67],"reg_pct":0.0,"red50_pct":33.3},{"dept":"Cardiac Care Unit","division":"CoE Heart & CoE Trauma","n":6,"eff":21.33,"scores":[4.33,4.17,4.17,4.33,4.33],"reg_pct":33.3,"red50_pct":33.3},{"dept":"Obstetrics & Gynecology","division":"IPUs PED&OBGYN","n":4,"eff":21.25,"scores":[4.25,4.25,4.25,4.25,4.25],"reg_pct":50.0,"red50_pct":0.0},{"dept":"Ear Nose Throat","division":"IPUs Surgery & CoE Orthopedic","n":10,"eff":21.1,"scores":[4.2,4.4,4.0,4.2,4.3],"reg_pct":30.0,"red50_pct":30.0},{"dept":"International Third Party","division":"Accounting and Finance","n":5,"eff":21.0,"scores":[4.0,4.2,4.2,4.4,4.2],"reg_pct":20.0,"red50_pct":0.0},{"dept":"Eye Center","division":"IPUs Surgery & CoE Orthopedic","n":7,"eff":21.0,"scores":[4.14,4.29,4.14,4.14,4.29],"reg_pct":28.6,"red50_pct":57.1},{"dept":"Chemo & IV Pharmacy","division":"Pharmacy","n":6,"eff":20.85,"scores":[4.17,4.17,4.17,4.17,4.17],"reg_pct":33.3,"red50_pct":50.0},{"dept":"Imaging","division":"Imaging","n":21,"eff":20.76,"scores":[4.24,4.33,3.95,4.14,4.1],"reg_pct":9.5,"red50_pct":28.6},{"dept":"Hemodialysis","division":"IPUs Medicine","n":4,"eff":20.75,"scores":[4.0,4.5,3.25,4.5,4.5],"reg_pct":50.0,"red50_pct":25.0},{"dept":"Marketing Communication","division":"Marketing","n":3,"eff":20.65,"scores":[4.33,4.33,3.33,4.33,4.33],"reg_pct":100.0,"red50_pct":0.0},{"dept":"Registration & Medical Records","division":"Nurse Support Services","n":27,"eff":20.6,"scores":[4.15,4.15,3.89,4.22,4.19],"reg_pct":33.3,"red50_pct":44.4},{"dept":"Health Promotion Center","division":"IPUs Medicine","n":15,"eff":20.46,"scores":[4.33,4.13,3.8,4.0,4.2],"reg_pct":26.7,"red50_pct":20.0},{"dept":"Mental Health","division":"CoE Cancer & CoE Neuroscience","n":6,"eff":20.34,"scores":[4.17,4.5,3.67,3.83,4.17],"reg_pct":66.7,"red50_pct":33.3},{"dept":"Orthopedic Surgery","division":"IPUs Surgery & CoE Orthopedic","n":6,"eff":20.01,"scores":[4.0,4.0,3.67,4.17,4.17],"reg_pct":33.3,"red50_pct":33.3},{"dept":"Ward 10A","division":"CoE Heart & CoE Trauma","n":30,"eff":20.0,"scores":[4.13,4.2,3.77,3.93,3.97],"reg_pct":23.3,"red50_pct":20.0},{"dept":"Supervisor Office","division":"Nurse Support Services","n":3,"eff":20.0,"scores":[4.33,4.0,4.0,3.67,4.0],"reg_pct":33.3,"red50_pct":33.3},{"dept":"Transportation","division":"General Support Services","n":1,"eff":20.0,"scores":[4.0,4.0,3.0,4.0,5.0],"reg_pct":100.0,"red50_pct":0.0},{"dept":"Marketing Division","division":"Marketing","n":2,"eff":20.0,"scores":[4.0,4.0,3.5,4.0,4.5],"reg_pct":50.0,"red50_pct":0.0},{"dept":"Contact Center","division":"General Support Services","n":15,"eff":19.86,"scores":[4.13,4.07,3.73,3.93,4.0],"reg_pct":33.3,"red50_pct":20.0},{"dept":"Rehabilitation","division":"Rehabilitation","n":29,"eff":19.83,"scores":[4.1,4.07,3.62,3.9,4.14],"reg_pct":17.2,"red50_pct":17.2},{"dept":"Interpreter Services","division":"General Support Services","n":22,"eff":19.82,"scores":[4.05,4.14,3.77,3.86,4.0],"reg_pct":36.4,"red50_pct":31.8},{"dept":"Ward 4B","division":"CoE Cancer & CoE Neuroscience","n":24,"eff":19.79,"scores":[4.0,4.0,3.83,3.96,4.0],"reg_pct":20.8,"red50_pct":20.8},{"dept":"Ward 6B","division":"IPUs PED&OBGYN","n":32,"eff":19.51,"scores":[3.94,4.0,3.66,3.97,3.94],"reg_pct":21.9,"red50_pct":28.1},{"dept":"Operating Room","division":"CoE Heart & CoE Trauma","n":6,"eff":19.49,"scores":[4.0,3.83,3.83,3.83,4.0],"reg_pct":0.0,"red50_pct":16.7},{"dept":"Patient Escort","division":"Nurse Support Services","n":15,"eff":19.47,"scores":[3.93,4.2,3.6,3.87,3.87],"reg_pct":6.7,"red50_pct":26.7},{"dept":"Heart Clinic","division":"CoE Heart & CoE Trauma","n":12,"eff":19.42,"scores":[3.83,3.92,3.67,3.92,4.08],"reg_pct":16.7,"red50_pct":25.0},{"dept":"Ward 7A","division":"IPUs PED&OBGYN","n":27,"eff":19.41,"scores":[3.85,4.0,3.63,3.93,4.0],"reg_pct":14.8,"red50_pct":25.9},{"dept":"OPD Cashier","division":"Accounting and Finance","n":12,"eff":19.34,"scores":[3.92,3.92,3.75,3.83,3.92],"reg_pct":33.3,"red50_pct":33.3},{"dept":"Neurology","division":"CoE Cancer & CoE Neuroscience","n":7,"eff":19.28,"scores":[4.0,4.14,3.57,3.71,3.86],"reg_pct":0.0,"red50_pct":57.1},{"dept":"Intensive Care Unit 3","division":"CoE Heart & CoE Trauma","n":6,"eff":19.16,"scores":[4.0,3.83,3.5,4.0,3.83],"reg_pct":16.7,"red50_pct":33.3},{"dept":"Pediatrics","division":"IPUs PED&OBGYN","n":27,"eff":19.15,"scores":[3.93,3.85,3.78,3.78,3.81],"reg_pct":11.1,"red50_pct":37.0},{"dept":"Intensive Care Unit 4","division":"CoE Heart & CoE Trauma","n":7,"eff":19.14,"scores":[4.0,4.0,3.43,3.71,4.0],"reg_pct":0.0,"red50_pct":28.6},{"dept":"Ward 8A","division":"IPUs PED&OBGYN","n":28,"eff":19.07,"scores":[3.82,3.86,3.75,3.82,3.82],"reg_pct":10.7,"red50_pct":32.1},{"dept":"Nutrition Therapeutic","division":"IPUs Medicine","n":3,"eff":19.01,"scores":[4.0,4.0,3.67,3.67,3.67],"reg_pct":33.3,"red50_pct":33.3},{"dept":"Nursery","division":"IPUs PED&OBGYN","n":3,"eff":18.99,"scores":[4.0,4.33,3.0,3.33,4.33],"reg_pct":0.0,"red50_pct":33.3},{"dept":"Ward 9A","division":"IPUs PED&OBGYN","n":25,"eff":18.88,"scores":[3.8,3.8,3.64,3.84,3.8],"reg_pct":8.0,"red50_pct":24.0},{"dept":"Customer Services","division":"General Support Services","n":7,"eff":18.85,"scores":[4.0,3.86,3.57,3.71,3.71],"reg_pct":57.1,"red50_pct":42.9},{"dept":"Surgery Unit","division":"IPUs Surgery & CoE Orthopedic","n":12,"eff":18.83,"scores":[3.58,3.83,3.67,3.92,3.83],"reg_pct":8.3,"red50_pct":25.0},{"dept":"Utilization Management","division":"Utilization Management","n":8,"eff":18.38,"scores":[3.88,3.88,3.5,3.5,3.62],"reg_pct":37.5,"red50_pct":25.0},{"dept":"Dental","division":"IPUs Surgery & CoE Orthopedic","n":9,"eff":18.35,"scores":[3.56,3.67,3.56,3.78,3.78],"reg_pct":0.0,"red50_pct":22.2},{"dept":"OPD Pharmacy","division":"Pharmacy","n":14,"eff":18.35,"scores":[3.71,3.57,3.64,3.64,3.79],"reg_pct":7.1,"red50_pct":7.1},{"dept":"Legal & Contract Management","division":"Contract and Legal","n":3,"eff":18.33,"scores":[3.67,4.33,3.0,4.0,3.33],"reg_pct":33.3,"red50_pct":33.3},{"dept":"Ward 5A","division":"IPUs PED&OBGYN","n":14,"eff":18.06,"scores":[3.71,3.57,3.5,3.71,3.57],"reg_pct":0.0,"red50_pct":21.4},{"dept":"Product Development","division":"Utilization Management","n":2,"eff":18.0,"scores":[4.0,3.5,3.0,3.5,4.0],"reg_pct":50.0,"red50_pct":50.0},{"dept":"IPD Pharmacy","division":"Pharmacy","n":16,"eff":17.94,"scores":[3.75,3.69,3.44,3.56,3.5],"reg_pct":6.2,"red50_pct":18.8},{"dept":"Ward 5B","division":"IPUs Surgery & CoE Orthopedic","n":8,"eff":17.26,"scores":[3.5,3.38,3.38,3.5,3.5],"reg_pct":12.5,"red50_pct":0.0},{"dept":"GI & Liver Center","division":"IPUs Medicine","n":7,"eff":15.28,"scores":[3.0,3.14,3.0,3.14,3.0],"reg_pct":0.0,"red50_pct":14.3},{"dept":"Facility Management","division":"Facility Management Service","n":2,"eff":15.0,"scores":[3.0,3.0,3.0,3.0,3.0],"reg_pct":100.0,"red50_pct":0.0},{"dept":"Pharmacy","division":"Pharmacy","n":3,"eff":14.67,"scores":[3.0,3.0,2.67,3.0,3.0],"reg_pct":33.3,"red50_pct":0.0}];
+
+const SUB_DATA=[{"name":"Accounting and Finance","n":43,"gemini":33,"gemini_pct":76.7,"claude":10,"claude_pct":23.3,"gamma":9,"gamma_pct":20.9,"perplexity":3,"perplexity_pct":7.0,"manus":4,"manus_pct":9.3},{"name":"CoE Cancer & CoE Neuroscience","n":42,"gemini":34,"gemini_pct":81.0,"claude":7,"claude_pct":16.7,"gamma":13,"gamma_pct":31.0,"perplexity":4,"perplexity_pct":9.5,"manus":4,"manus_pct":9.5},{"name":"CoE Heart & CoE Trauma","n":73,"gemini":65,"gemini_pct":89.0,"claude":9,"claude_pct":12.3,"gamma":16,"gamma_pct":21.9,"perplexity":7,"perplexity_pct":9.6,"manus":5,"manus_pct":6.8},{"name":"Contract and Legal","n":3,"gemini":3,"gemini_pct":100.0,"claude":0,"claude_pct":0.0,"gamma":0,"gamma_pct":0.0,"perplexity":0,"perplexity_pct":0.0,"manus":0,"manus_pct":0.0},{"name":"Facility Management Service","n":2,"gemini":1,"gemini_pct":50.0,"claude":2,"claude_pct":100.0,"gamma":0,"gamma_pct":0.0,"perplexity":0,"perplexity_pct":0.0,"manus":0,"manus_pct":0.0},{"name":"General Support Services","n":45,"gemini":37,"gemini_pct":82.2,"claude":5,"claude_pct":11.1,"gamma":8,"gamma_pct":17.8,"perplexity":4,"perplexity_pct":8.9,"manus":3,"manus_pct":6.7},{"name":"Hospital Director Office","n":4,"gemini":1,"gemini_pct":25.0,"claude":2,"claude_pct":50.0,"gamma":0,"gamma_pct":0.0,"perplexity":0,"perplexity_pct":0.0,"manus":1,"manus_pct":25.0},{"name":"Human Resources","n":5,"gemini":4,"gemini_pct":80.0,"claude":4,"claude_pct":80.0,"gamma":0,"gamma_pct":0.0,"perplexity":0,"perplexity_pct":0.0,"manus":0,"manus_pct":0.0},{"name":"Imaging","n":21,"gemini":18,"gemini_pct":85.7,"claude":3,"claude_pct":14.3,"gamma":2,"gamma_pct":9.5,"perplexity":1,"perplexity_pct":4.8,"manus":1,"manus_pct":4.8},{"name":"IPUs Medicine","n":58,"gemini":52,"gemini_pct":89.7,"claude":10,"claude_pct":17.2,"gamma":8,"gamma_pct":13.8,"perplexity":7,"perplexity_pct":12.1,"manus":6,"manus_pct":10.3},{"name":"IPUs PED&OBGYN","n":166,"gemini":145,"gemini_pct":87.3,"claude":25,"claude_pct":15.1,"gamma":33,"gamma_pct":19.9,"perplexity":17,"perplexity_pct":10.2,"manus":21,"manus_pct":12.7},{"name":"IPUs Surgery & CoE Orthopedic","n":52,"gemini":47,"gemini_pct":90.4,"claude":7,"claude_pct":13.5,"gamma":11,"gamma_pct":21.2,"perplexity":5,"perplexity_pct":9.6,"manus":5,"manus_pct":9.6},{"name":"Marketing","n":5,"gemini":5,"gemini_pct":100.0,"claude":4,"claude_pct":80.0,"gamma":0,"gamma_pct":0.0,"perplexity":0,"perplexity_pct":0.0,"manus":0,"manus_pct":0.0},{"name":"Medical Affair Office","n":2,"gemini":2,"gemini_pct":100.0,"claude":0,"claude_pct":0.0,"gamma":0,"gamma_pct":0.0,"perplexity":0,"perplexity_pct":0.0,"manus":0,"manus_pct":0.0},{"name":"Nurse Support Services","n":52,"gemini":46,"gemini_pct":88.5,"claude":17,"claude_pct":32.7,"gamma":9,"gamma_pct":17.3,"perplexity":7,"perplexity_pct":13.5,"manus":6,"manus_pct":11.5},{"name":"Pharmacy","n":41,"gemini":32,"gemini_pct":78.0,"claude":9,"claude_pct":22.0,"gamma":9,"gamma_pct":22.0,"perplexity":5,"perplexity_pct":12.2,"manus":3,"manus_pct":7.3},{"name":"Rehabilitation","n":29,"gemini":28,"gemini_pct":96.6,"claude":11,"claude_pct":37.9,"gamma":8,"gamma_pct":27.6,"perplexity":7,"perplexity_pct":24.1,"manus":6,"manus_pct":20.7},{"name":"TQCI","n":6,"gemini":6,"gemini_pct":100.0,"claude":2,"claude_pct":33.3,"gamma":2,"gamma_pct":33.3,"perplexity":0,"perplexity_pct":0.0,"manus":1,"manus_pct":16.7},{"name":"Utilization Management","n":10,"gemini":9,"gemini_pct":90.0,"claude":2,"claude_pct":20.0,"gamma":4,"gamma_pct":40.0,"perplexity":2,"perplexity_pct":20.0,"manus":1,"manus_pct":10.0}];
+
+const MGR_A=[
+  {pg:'BCM-DIR',no:1,uid:'613154',name:'นพ.นรินทร์ บุญจงเจริญ',pos:'Hospital Director (BCM)',dept:'Hospital Director Office'},
+  {pg:'BCM-DIR',no:2,uid:'577969',name:'พญ.อริศฎา พิชญเดชากุล',pos:'Deputy Hospital Director',dept:'Hospital Director Office'},
+  {pg:'BCM-DIR',no:3,uid:'577972',name:'นพ.วุฒินันท์ มนัสสุนทรวุฒิ',pos:'Assistant Hospital Director',dept:'Hospital Director Office'},
+  {pg:'',no:4,uid:'',name:'นพ.ศิริศักดิ์ โรจนะประเสริฐกิจ',pos:'Assistant Hospital Director',dept:'Hospital Director Office'},
+  {pg:'BCM-DIR',no:5,uid:'010070',name:'คุณจินตนา นันทหทัย',pos:'Director of Nursing',dept:'Hospital Director Office'},
+  {pg:'BCM-DIR',no:6,uid:'012406',name:'คุณวิไล เอี่ยมปทุมศักดิ์',pos:'Asst. Director of Nursing',dept:'Hospital Director Office'},
+  {pg:'BCM-MGT',no:7,uid:'613662',name:'คุณวรพรรณ นันทเศรษฐา',pos:'Administration Office Manager',dept:'Hospital Director Office'},
+  {pg:'BCM-MGT',no:8,uid:'615546',name:'คุณพิพัทฒ์ ขวัญแพรแก้ว',pos:'Commercial Manager',dept:'Hospital Director Office'},
+  {pg:'BCM-MGT',no:9,uid:'151258',name:'คุณวันวรางค์ รัตนแพทย์',pos:'CoE Heart Manager',dept:'IPUs Medicine'},
+  {pg:'BCM-MGT',no:10,uid:'526018',name:'คุณพัชรียา พ่อค้า',pos:'IPUs Medicine Manager',dept:'IPUs Medicine'},
+  {pg:'BCM-MGT',no:11,uid:'011647',name:'คุณณพีร์พัชร ภักดี',pos:'CoE Cancer & CoE Neuroscience Manager',dept:'IPUs Surgery'},
+  {pg:'BCM-MGT',no:12,uid:'503548',name:'คุณธวัช เหล่าวงค์โคตร',pos:'IPUs Surgery & CoE Orthopedic Manager',dept:'IPUs Surgery'},
+  {pg:'BCM-MGT',no:13,uid:'521770',name:'คุณพลับพลึง โคตรฐิติธรรม',pos:'CoE Trauma Manager',dept:'IPUs Surgery'},
+  {pg:'BCM-MGT',no:14,uid:'112524',name:'คุณจุฬาลักษณ์ คำยอง',pos:'IPUs PED&OBGYN Manager',dept:'IPUs Pediatrics'},
+  {pg:'BCM-MGT',no:15,uid:'100332',name:'คุณวลัยลักษณ์ ปิยะนาวิน',pos:'Finance & Accounting Manager',dept:'Accounting and Finance'},
+  {pg:'BCM-MGT',no:16,uid:'011917',name:'คุณชิราณี เชิญอุ่น',pos:'HR Manager',dept:'Human Resources Division'},
+  {pg:'BCM-MGT',no:17,uid:'614595',name:'คุณบุษบัน เดชตรัยรัตน์',pos:'Assistant HR Manager',dept:'Human Resources Division'},
+  {pg:'BCM-MGT',no:18,uid:'609483',name:'คุณทิพวรรณ์ ตั้งวัฒนวรกุล',pos:'Marketing Manager',dept:'Marketing Division'},
+  {pg:'BCM-MGT',no:19,uid:'090953',name:'คุณสุนันทา นาวินรัตนศิริ',pos:'General Support Manager',dept:'General Support Division'},
+  {pg:'BCM-MGT',no:20,uid:'609975',name:'คุณกณิศนันท์ โชคธนยศเสถียร',pos:'Assistant GSD Manager',dept:'General Support Division'},
+  {pg:'BCM-MGT',no:21,uid:'612803',name:'คุณอภิชา ชัยมงคลการณ์',pos:'',dept:''},
+  {pg:'BCM-MGT',no:22,uid:'180812',name:'คุณโสภาพรรณ สุวรรณ',pos:'TQCI Manager',dept:'Total Quality&Cost Improvement'},
+  {pg:'BCM-MGT',no:23,uid:'518620',name:'คุณเต็มสิริ โกไศยกานนท์',pos:'Pharmacy Manager',dept:'Pharmacy'},
+];
+
+const MGR_B=[
+  {no:1,name:'นพ.วีระชัย นาวารวงศ์',pos:'ผู้อำนวยการฝ่ายแพทย์'},
+  {no:2,name:'นพ.อำนาจ ชวาลวุฒิ',pos:'ประธานองค์กรแพทย์'},
+  {no:3,name:'นพ.ธีรชัย อภิวรรธกกุล',pos:'แพทย์บริหาร'},
+  {no:4,name:'นพ.เกรียงศักดิ์ ลิ้มพัสถาน',pos:'แพทย์บริหาร'},
+  {no:5,name:'นพ.โอภาส พิณไชย',pos:'แพทย์บริหาร'},
+  {no:6,name:'นพ.คมกริช ฐานิสโร',pos:'แพทย์บริหาร'},
+  {no:7,name:'นพ.อติคุณ ลิ้มสุคนธ์',pos:'แพทย์บริหาร'},
+  {no:8,name:'นพ.ณรงค์ เลาหวิรภาพ',pos:'แพทย์บริหาร'},
+  {no:9,name:'นพ.ศรัณย์ ควรประเสริฐ',pos:'แพทย์บริหาร'},
+  {no:10,name:'พญ.ธิดา วัฒนพันธ์พิทักษ์',pos:'แพทย์ช่วยบริหาร (Medical Administrative Assistant)'},
+  {no:11,name:'นพ.ดนัย อินทรกำแหง',pos:'แพทย์ช่วยบริหาร (Medical Administrative Assistant)'},
+  {no:12,name:'พญ.พร้อมพรรณ พฤกษากร',pos:'แพทย์ช่วยบริหาร และ PCU Director แผนกอายุรกรรม'},
+  {no:13,name:'พญ.วิกานดา ตันติโสภารักษ์',pos:'แพทย์ช่วยบริหาร (Medical Administrative Assistant)'},
+  {no:14,name:'นพ.วิทวัส อริยวุฒยากร',pos:'(ตัวแทน) Senior PCU Director แผนกอายุรกรรมและออนโคโลยี'},
+  {no:15,name:'นพ.โอฬาร อาภรณ์ชยานนท์',pos:'Senior PCU Director แผนกศัลยกรรมกระดูกและข้อ'},
+  {no:16,name:'พญ.จรรยารัตน์ ทองพรม',pos:'PCU Director แผนกศัลยกรรม'},
+  {no:17,name:'นพ.สุทธิกร ตัณฑ์ไพโรจน์',pos:'PCU Director ระบบประสาทและสมอง'},
+  {no:18,name:'พญ.นภัทร์ธมณฑ์ บุญมา',pos:'PCU Director แผนกสุขภาพสตรี'},
+  {no:19,name:'พญ.ศรีสกุล ทิพย์กมล',pos:'PCU Director แผนกอุบัติเหตุและฉุกเฉิน'},
+  {no:20,name:'พญ.อุรารัตน์ วสุนธราพร',pos:'PCU Director แผนกศัลยกรรมกระดูกและข้อ'},
+  {no:21,name:'พญ.วธู สุทธิศาสตร์',pos:'PCU Director แผนกรังสีวินิจฉัย'},
+  {no:22,name:'ทพ.ภวัคร์ ตั้งทางธรรม',pos:'PCU Director แผนกทันตกรรม'},
+  {no:23,name:'นพ.วัชรวิชญ์ ธนาพวงวรินทร์',pos:'PCU Director แผนกส่งเสริมสุขภาพ'},
+  {no:24,name:'นพ.ภูมิศักดิ์ สุวรรณศร',pos:'PCU Director แผนกวิสัญญี'},
+];
+
+const HOD_DATA=[{"name":"คุณปนัดดา มธุรภาณี","division":"ไม่ระบุ","eff":21.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"คุณนพรัตน์ มาลารัตน์","division":"ไม่ระบุ","eff":21.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":4.0},"chatgpt_freq":2.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณวันทนา โซวเจริญสุข","division":"ไม่ระบุ","eff":14.0,"scores":{"คุณภาพ":3.0,"ความสะดวก":3.0,"ความมั่นใจ":2.0,"นวัตกรรม":3.0,"โดยรวม":3.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;Perplexity;Gamma;Manus;"},{"name":"คุณอารีรัตน์ ประพันธ์วงศ์","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gamma;"},{"name":"คุณจรัส พรจากสวรรค์","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;Manus;"},{"name":"คุณวรพจน์ บุญมาทอง","division":"ไม่ระบุ","eff":18.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":3.0,"ความมั่นใจ":3.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":2.0,"use_regular":false,"reduce50":false,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"คุณอัญชนา อ้นดี","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;Gamma;Perplexity;"},{"name":"คุณสาวิตรี สุขแว่น","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณปภาวิชญ์ เถระ","division":"ไม่ระบุ","eff":21.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"คุณเสาวนีย์ ตั้งอิสรนุกูล","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณคีรินท์ ลิลาวดี","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":2.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Perplexity;Make.ai, Freepik;"},{"name":"คุณพฤทธิ์ บุญกิตติพร","division":"ไม่ระบุ","eff":19.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":2.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณนัสชฎาพร นันทะจันทร์","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณจิติมา เพชรชารี","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;chatgpt;"},{"name":"คุณบุณฑริกา เขื่อนสุวรรณ","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"คุณสาลินี ดวงพันธ์","division":"ไม่ระบุ","eff":19.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"คุณวิไลพรรณ วาลี","division":"ไม่ระบุ","eff":24.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณพาทินี ชาติสุทธิวงษ์","division":"ไม่ระบุ","eff":21.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"คุณกิตติวรรณ ชวพงศ์","division":"ไม่ระบุ","eff":24.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":2.0,"use_regular":false,"reduce50":true,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"คุณวราภรณ์ ไพรบูลย์","division":"ไม่ระบุ","eff":21.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณวิชุดา การะหงษ์","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;Gamma;Perplexity;Manus;"},{"name":"คุณสกุณา สวัสดิ์ประดิษฐ์","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณจันทนา ทิพย์บุญราช","division":"ไม่ระบุ","eff":18.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":3.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณรัตนา พอพิน","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"คุณชนัญพัทธ์ สำโรง","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":2.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณจุฑามาศ มะโนสาร","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Gamma;"},{"name":"คุณชลธิชา ชัยชนะ","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Gamma;"},{"name":"คุณสุรีย์วรรณ เทียนทอง","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณชยพล สาริบุตร","division":"ไม่ระบุ","eff":14.0,"scores":{"คุณภาพ":3.0,"ความสะดวก":3.0,"ความมั่นใจ":3.0,"นวัตกรรม":2.0,"โดยรวม":3.0},"chatgpt_freq":2.0,"use_regular":false,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณจินตนา พันทวัน","division":"ไม่ระบุ","eff":19.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":3.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":1.0,"use_regular":false,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณกฤชศร ศรีนวล","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณกุสุมา อินต๊ะมูล","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":3.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณวราภรณ์ ไพรบูลย์","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;Manus;"},{"name":"คุณปิยธิดา คำพิละ","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":false,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณนันทศิริ คูตระกูล","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Claude;Gamma;Perplexity;"},{"name":"คุณสุภารัตน์ ประมวล","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณจิติมา เพชรชารี","division":"ไม่ระบุ","eff":23.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;Perplexity;Chat gpt;"},{"name":"คุณนพรัตน์ มาลารัตน์","division":"ไม่ระบุ","eff":21.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;Perplexity;"},{"name":"คุณภัคอมร ตันตยานุสรณ์","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":false,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;Manus;"},{"name":"คุณพิชยา พิริยะภรณ์","division":"ไม่ระบุ","eff":23.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณเพียงฤทัย ปัทวงค์","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;Gamma;Perplexity;Manus;"},{"name":"คุณอารีรัตน์ ประพันธ์วงศ์","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณกมลรัตน์ ประทุมศรีขจร","division":"ไม่ระบุ","eff":19.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":3.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณวิภาภา แก้วบุญเรือง","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Gamma;"},{"name":"คุณสารินท์ ลิ้มประยูร","division":"ไม่ระบุ","eff":23.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gamma;Gemini + NotebookLM;"},{"name":"คุณฌรัญพัชร์ ศรีวิลัย","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"คุณฝนทิพย์ อเนกคุณะ","division":"ไม่ระบุ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณรุ่งทิวา วณะเจริญ","division":"ไม่ระบุ","eff":22.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":4.0,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Gamma;"},{"name":"คุณอรุณรัตน์ เศรษฐวิวัฒน์","division":"ไม่ระบุ","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":3.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":4.0},"chatgpt_freq":3.0,"use_regular":true,"reduce50":true,"sub_raw":"Claude;Gemini + NotebookLM;"}];
+
+const MGR_EFF_DATA=[{"name":"คุณบุษบัน เดชตรัยรัตน์","eff":21.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":3.0,"โดยรวม":5.0},"chatgpt_freq":4,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณณพีร์พัชร ภักดี","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":4,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณวันวรางค์ รัตนแพทย์","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Gamma;Claude;"},{"name":"คุณวลัยลักษณ์ ปิยะนาวิน","eff":24.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":2,"use_regular":true,"reduce50":false,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"คุณเต็มสิริ โกไศยกานนท์","eff":23.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":3.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":3,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณชนากานต์ เลกกะกุล","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"คุณวิไล เอี่ยมปทุมศักดิ์","eff":19.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":3.0,"โดยรวม":4.0},"chatgpt_freq":4,"use_regular":true,"reduce50":false,"sub_raw":"Gemini + NotebookLM;"},{"name":"คุณจินตนา นันทหทัย","eff":23.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Manus;"},{"name":"นพ.วุฒินันท์ มนัสสุนทรวุฒิ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4,"use_regular":true,"reduce50":false,"sub_raw":"Claude;"},{"name":"คุณสุนันทา นาวินรัตนศิริ","eff":23.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":5.0},"chatgpt_freq":3,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"คุณพิพัทฒ์ ขวัญแพรแก้ว","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":4,"use_regular":true,"reduce50":true,"sub_raw":"Claude;Gemini + NotebookLM;"},{"name":"พญ.อริศฎา พิชญเดชากุล","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":3,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;"},{"name":"นพ.ศิริศักดิ์ โรจนะประเสริฐกิจ","eff":25.0,"scores":{"คุณภาพ":5.0,"ความสะดวก":5.0,"ความมั่นใจ":5.0,"นวัตกรรม":5.0,"โดยรวม":5.0},"chatgpt_freq":3,"use_regular":true,"reduce50":true,"sub_raw":"Gemini + NotebookLM;Claude;Manus;"},{"name":"คุณวรพรรณ นันทเศรษฐา","eff":20.0,"scores":{"คุณภาพ":4.0,"ความสะดวก":4.0,"ความมั่นใจ":4.0,"นวัตกรรม":4.0,"โดยรวม":4.0},"chatgpt_freq":4,"use_regular":true,"reduce50":false,"sub_raw":"Claude;"}];
+
+// ===== STATE =====
+let tierSort='desc', hodSort='desc', mgrSort='desc';
+const PW='BCM@2026';
+
+// ===== PASSWORD =====
+function checkPw(page){
+  const inp=document.getElementById(page+'-pw');
+  const err=document.getElementById(page+'-err');
+  if(inp.value===PW){
+    document.getElementById(page+'-lock').style.display='none';
+    document.getElementById(page+'-content').style.display='block';
+    if(page==='mgr'){ renderMGR(); renderMGR_Eff(); }
+    if(page==='hod') renderHOD();
+  } else {
+    err.textContent='รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่';
+    inp.value='';
+    inp.focus();
+  }
+}
+
+// ===== NAV =====
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
+  document.getElementById(id).classList.add('act');
+  btn.classList.add('act');
+}
+
+// ===== TIER =====
+function effColor(e){
+  if(e>=24)return 'var(--gd)';
+  if(e>=22)return 'var(--cy)';
+  if(e>=20)return 'var(--gr)';
+  if(e>=18)return 'var(--am)';
+  return 'var(--rd)';
+}
+function tierBadge(e){
+  if(e>=24)return '<span class="bgd b">TIER 1 ★★★</span>';
+  if(e>=22)return '<span class="bcy b">TIER 1 ★★</span>';
+  if(e>=20)return '<span class="bgr b">TIER 2 ★</span>';
+  if(e>=18)return '<span class="bam b">TIER 3</span>';
+  return '<span class="brd b">TIER 4</span>';
+}
+function setTierSort(d){
+  tierSort=d;
+  document.getElementById('tier-sort-desc').classList.toggle('on',d==='desc');
+  document.getElementById('tier-sort-asc').classList.toggle('on',d==='asc');
+  renderTier();
+}
+function renderTier(){
+  const divFilter=document.getElementById('tier-div-filter').value;
+  let data=[...TIER_DATA];
+  if(divFilter) data=data.filter(d=>d.division===divFilter);
+  data.sort((a,b)=>tierSort==='desc'?b.eff-a.eff:a.eff-b.eff);
+  document.getElementById('tier-count').textContent=`แสดง ${data.length} แผนก`;
+  const tbody=document.getElementById('tier-tbody');
+  tbody.innerHTML='';
+  data.forEach((d,i)=>{
+    const sc=d.scores;
+    const tr=document.createElement('tr');
+    if(d.eff>=24) tr.className='trgd';
+    else if(d.eff<18) tr.className='trrd';
+    tr.innerHTML=`
+      <td class="nc" style="color:var(--tx3);font-family:var(--mo)">${i+1}</td>
+      <td><b>${d.dept}</b></td>
+      <td style="font-size:11px;color:var(--tx3)">${d.division}</td>
+      <td class="nc">${d.n}</td>
+      <td class="nc"><span style="font-family:var(--mo);font-size:15px;font-weight:700;color:${effColor(d.eff)}">${d.eff}</span></td>
+      <td>${tierBadge(d.eff)}</td>
+      ${sc.map(v=>v!==null?`<td class="nc" style="font-family:var(--mo);color:${effColor(v*5)}">${v.toFixed(2)}</td>`:`<td class="nc" style="color:var(--tx3)">—</td>`).join('')}
+      <td class="nc"><span class="${d.reg_pct>=50?'bgr':'bam'} b">${d.reg_pct}%</span></td>
+      <td class="nc">${d.red50_pct}%</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// Populate division filter for tier
+(function(){
+  const divs=[...new Set(TIER_DATA.map(d=>d.division))].sort();
+  const sel=document.getElementById('tier-div-filter');
+  divs.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;sel.appendChild(o);});
+  renderTier();
+})();
+
+// ===== SUBSCRIPTION =====
+(function(){
+  const tbody=document.getElementById('sub-g1-tbody');
+  SUB_DATA.forEach((d,i)=>{
+    const all=[
+      {name:'Gemini+NotebookLM',n:d.gemini,pct:d.gemini_pct,color:'#4285f4'},
+      {name:'Claude',n:d.claude,pct:d.claude_pct,color:'#d97706'},
+      {name:'Gamma',n:d.gamma,pct:d.gamma_pct,color:'#8b5cf6'},
+      {name:'Perplexity',n:d.perplexity,pct:d.perplexity_pct,color:'#06b6d4'},
+      {name:'Manus',n:d.manus,pct:d.manus_pct,color:'#10b981'},
+    ].sort((a,b)=>b.n-a.n).filter(x=>x.n>0);
+    const top3=all.slice(0,3);
+    const recommend=all[0]?all[0].name:'Gemini+NotebookLM';
+    const recColor=all[0]?all[0].color:'#4285f4';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="nc" style="color:var(--tx3);font-family:var(--mo)">${i+1}</td>
+      <td><b>${d.name}</b></td>
+      <td class="nc">${d.n}</td>
+      ${top3.map(t=>`<td style="white-space:nowrap"><span style="font-size:11px;font-weight:600;color:${t.color}">${t.name}</span></td><td class="nc"><span style="font-family:var(--mo);font-size:12px;color:${t.color}">${t.n} <span style="color:var(--tx3)">(${t.pct}%)</span></span></td>`).join('')}
+      ${top3.length<3?Array(3-top3.length).fill('<td>—</td><td>—</td>').join(''):''}
+      <td><span style="background:rgba(${recColor==='#4285f4'?'66,133,244':recColor==='#d97706'?'217,119,6':recColor==='#8b5cf6'?'139,92,246':'16,185,129'},.12);color:${recColor};border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;font-family:var(--mo)">✓ ${recommend}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ===== MANAGER =====
+function renderMGR(){
+  const tbA=document.getElementById('mgr-tbody-a');
+  MGR_A.forEach(r=>{
+    const tr=document.createElement('tr');
+    const hasUID=r.uid&&r.uid!=='';
+    tr.innerHTML=`
+      <td class="nc">${r.no}</td>
+      <td>${r.pg?`<span class="${r.pg==='BCM-DIR'?'bgd':'bcy'} b">${r.pg}</span>`:''}</td>
+      <td>${hasUID?`<span class="uid-chip">${r.uid}</span>`:'<span class="na-chip">ยังไม่ตอบแบบฟอร์ม</span>'}</td>
+      <td><b>${r.name}</b></td>
+      <td style="font-size:12px;color:var(--tx2)">${r.pos||'<span class="na-chip">ยังไม่ตอบแบบฟอร์ม</span>'}</td>
+      <td style="font-size:12px;color:var(--tx3)">${r.dept||'<span class="na-chip">ยังไม่ตอบแบบฟอร์ม</span>'}</td>
+      <td class="nc">${hasUID?'<span class="bgr b">✓ มี License</span>':'<span class="brd b">รอ User ID</span>'}</td>
+    `;
+    tbA.appendChild(tr);
+  });
+  const tbB=document.getElementById('mgr-tbody-b');
+  MGR_B.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="nc">${r.no}</td>
+      <td><b>${r.name}</b></td>
+      <td style="font-size:12px;color:var(--tx2)">${r.pos}</td>
+      <td class="nc"><span class="bam b">ยังไม่ตอบแบบฟอร์ม</span></td>
+    `;
+    tbB.appendChild(tr);
+  });
+}
+
+// ===== MGR EFFICIENCY =====
+function setMGRSort(d){
+  mgrSort=d;
+  document.getElementById('mgr-sort-desc').classList.toggle('on',d==='desc');
+  document.getElementById('mgr-sort-asc').classList.toggle('on',d==='asc');
+  renderMGR_Eff();
+}
+function renderMGR_Eff(){
+  let data=[...MGR_EFF_DATA];
+  data.sort((a,b)=>mgrSort==='desc'?(b.eff||0)-(a.eff||0):(a.eff||0)-(b.eff||0));
+  document.getElementById('mgr-eff-count').textContent=`แสดง ${data.length} คน`;
+  const tbody=document.getElementById('mgr-eff-tbody');
+  tbody.innerHTML='';
+  const freqLbl=['—','เดือนละ','สัปดาห์ละ 1-2','3-4 ครั้ง/สัปดาห์','ทุกวัน'];
+  data.forEach((d,i)=>{
+    const sc=d.scores;
+    const eff=d.eff||0;
+    const effCls=eff>=24?'eff-hi':eff>=20?'eff-md':eff>=16?'eff-lo':'eff-vl';
+    const subTags=d.sub_raw?d.sub_raw.split(';').filter(s=>s.trim()&&s.trim().length>1).map(s=>`<span class="sub-tag bcy">${s.trim()}</span>`).join(''):'';
+    const tr=document.createElement('tr');
+    if(eff>=24) tr.className='trgd';
+    tr.innerHTML=`
+      <td class="nc" style="color:var(--tx3);font-family:var(--mo)">${i+1}</td>
+      <td><b>${d.name}</b></td>
+      <td class="nc"><span class="${effCls}" style="font-family:var(--mo);font-size:15px">${eff.toFixed(1)}</span></td>
+      ${['คุณภาพ','ความสะดวก','ความมั่นใจ','นวัตกรรม','โดยรวม'].map(k=>sc[k]!=null?`<td class="nc" style="font-family:var(--mo);color:${effColor(sc[k]*5)}">${sc[k].toFixed(1)}</td>`:`<td class="nc" style="color:var(--tx3)">—</td>`).join('')}
+      <td class="nc" style="font-size:11px;color:var(--tx2)">${freqLbl[Math.round(d.chatgpt_freq)]||'—'}</td>
+      <td class="nc">${d.use_regular?'<span class="bgr b">✓ ประจำ</span>':'<span class="bam b">บางครั้ง</span>'}</td>
+      <td class="nc">${d.reduce50?'<span class="bgr b">>50%</span>':'<span style="color:var(--tx3);font-size:11px">ไม่ถึง</span>'}</td>
+      <td>${subTags||'<span style="color:var(--tx3);font-size:11px">—</span>'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ===== HOD =====
+function setHODSort(d){
+  hodSort=d;
+  document.getElementById('hod-sort-desc').classList.toggle('on',d==='desc');
+  document.getElementById('hod-sort-asc').classList.toggle('on',d==='asc');
+  renderHOD();
+}
+function renderHOD(){
+  const divF=document.getElementById('hod-div').value;
+  let data=[...HOD_DATA];
+  if(divF) data=data.filter(d=>d.division===divF);
+  data.sort((a,b)=>hodSort==='desc'?(b.eff||0)-(a.eff||0):(a.eff||0)-(b.eff||0));
+  document.getElementById('hod-count').textContent=`แสดง ${data.length} คน`;
+  const tbody=document.getElementById('hod-tbody');
+  tbody.innerHTML='';
+  const freqLbl=['—','เดือนละ','สัปดาห์ละ 1-2','3-4 ครั้ง/สัปดาห์','ทุกวัน'];
+  data.forEach((d,i)=>{
+    const sc=d.scores;
+    const eff=d.eff||0;
+    const effCls=eff>=24?'eff-hi':eff>=20?'eff-md':eff>=16?'eff-lo':'eff-vl';
+    const hasData=eff>0;
+    const subTags=d.sub_raw?d.sub_raw.split(';').filter(s=>s.trim()&&s.trim().length>1).map(s=>`<span class="sub-tag bcy">${s.trim()}</span>`).join(''):'';
+    const tr=document.createElement('tr');
+    if(eff>=24) tr.className='trgd';
+    tr.innerHTML=`
+      <td class="nc" style="color:var(--tx3);font-family:var(--mo)">${i+1}</td>
+      <td><b>${d.name}</b></td>
+      <td style="font-size:11px;color:var(--tx3)">${d.division||'—'}</td>
+      <td class="nc">${hasData?`<span class="${effCls}" style="font-family:var(--mo);font-size:15px">${eff.toFixed(1)}</span>`:'<span class="na-chip">ยังไม่ตอบแบบฟอร์ม</span>'}</td>
+      ${['คุณภาพ','ความสะดวก','ความมั่นใจ','นวัตกรรม','โดยรวม'].map(k=>sc[k]!=null?`<td class="nc" style="font-family:var(--mo);color:${effColor(sc[k]*5)}">${sc[k].toFixed(1)}</td>`:`<td class="nc" style="color:var(--tx3)">—</td>`).join('')}
+      <td class="nc" style="font-size:11px;color:var(--tx2)">${freqLbl[Math.round(d.chatgpt_freq)]||'—'}</td>
+      <td class="nc">${d.use_regular?'<span class="bgr b">✓ ประจำ</span>':'<span class="bam b">บางครั้ง</span>'}</td>
+      <td class="nc">${d.reduce50?'<span class="bgr b">>50%</span>':'<span style="color:var(--tx3);font-size:11px">ไม่ถึง</span>'}</td>
+      <td>${subTags||'<span style="color:var(--tx3);font-size:11px">—</span>'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>
